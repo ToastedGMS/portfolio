@@ -16,6 +16,31 @@ function escapeHtml(str = '') {
 		.replace(/"/g, '&quot;');
 }
 
+marked.use({
+	renderer: {
+		image({ href, title, text }) {
+			const safeHref = escapeHtml(href || '');
+			const safeAlt = escapeHtml(text || '');
+			const caption = title || text || '';
+			const safeCaption = escapeHtml(caption);
+
+			return `<figure class="my-6 flex flex-col items-center">
+	<img
+		src="${safeHref}"
+		alt="${safeAlt}"
+		class="w-full rounded-2xl border border-gray-200 shadow-sm m-0"
+		loading="lazy"
+	/>
+	${
+		safeCaption
+			? `<figcaption class="mt-2 text-center text-xs sm:text-sm text-[#6b6b6b] italic">${safeCaption}</figcaption>`
+			: ''
+	}
+</figure>`;
+		},
+	},
+});
+
 function renderPostPage({ lang, slug, date, meta, htmlContent, hasOtherLang }) {
 	const isPt = lang === 'pt';
 	const otherLang = isPt ? 'en' : 'pt';
@@ -29,6 +54,24 @@ function renderPostPage({ lang, slug, date, meta, htmlContent, hasOtherLang }) {
 	const backLabel = isPt ? '← Voltar para o Blog' : '← Back to Blog';
 	const ogLocale = isPt ? 'pt_BR' : 'en_US';
 
+	// Define a capa específica do idioma (ou fallback se não houver)
+	const coverPath = meta.cover || '';
+	const ogImageUrl = coverPath
+		? `${BASE_URL}${coverPath}`
+		: `${BASE_URL}/images/og-image.webp`;
+
+	// HTML da imagem de capa para o topo do artigo
+	const coverHtml = coverPath
+		? `<figure class="mb-8 flex flex-col items-center">
+			<img
+				src="${escapeHtml(coverPath)}"
+				alt="${escapeHtml(meta.title)}"
+				class="w-full aspect-[1200/630] object-cover rounded-2xl border border-gray-200 shadow-sm m-0"
+				priority
+			/>
+		   </figure>`
+		: '';
+
 	return `<!doctype html>
 <html lang="${lang}">
 	<head>
@@ -37,7 +80,7 @@ function renderPostPage({ lang, slug, date, meta, htmlContent, hasOtherLang }) {
 		<!-- Open Graph Meta Tags -->
 		<meta property="og:title" content="${escapeHtml(meta.title)} — Gabriel Siqueira" />
 		<meta property="og:description" content="${escapeHtml(meta.summary)}" />
-		<meta property="og:image" content="${BASE_URL}/images/og-image.webp" />
+		<meta property="og:image" content="${ogImageUrl}" />
 		<meta property="og:url" content="${postUrl}" />
 		<meta property="og:type" content="article" />
 		<meta property="og:locale" content="${ogLocale}" />
@@ -57,7 +100,6 @@ function renderPostPage({ lang, slug, date, meta, htmlContent, hasOtherLang }) {
 		<title>${escapeHtml(meta.title)} — Gabriel Siqueira</title>
 
 		<style>
-			/* Prevent wide URLs, code blocks, or formulas from breaking mobile width */
 			article {
 				overflow-wrap: break-word;
 				word-wrap: break-word;
@@ -127,6 +169,7 @@ function renderPostPage({ lang, slug, date, meta, htmlContent, hasOtherLang }) {
 				       prose-hr:border-gray-200
 				       bg-white p-5 sm:p-10 rounded-2xl border border-gray-200 shadow-sm"
 			>
+				${coverHtml}
 				${htmlContent}
 			</article>
 		</main>
