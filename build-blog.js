@@ -23,9 +23,8 @@ function renderPostPage({ lang, slug, date, meta, htmlContent, hasOtherLang }) {
 	const otherLangUrl = hasOtherLang
 		? `/blog/${otherLang}/${slug}/`
 		: `/blog/${otherLang}/`;
-	const homeUrl = isPt ? '/' : '/english/';
+	const homeUrl = isPt ? '/' : '/en/';
 	const blogUrl = `/blog/${lang}/`;
-	const aboutUrl = `/about/${lang}/`;
 	const postUrl = `${BASE_URL}/blog/${lang}/${slug}/`;
 	const backLabel = isPt ? '← Voltar para o Blog' : '← Back to Blog';
 	const ogLocale = isPt ? 'pt_BR' : 'en_US';
@@ -35,42 +34,105 @@ function renderPostPage({ lang, slug, date, meta, htmlContent, hasOtherLang }) {
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<!-- Open Graph Meta Tags -->
 		<meta property="og:title" content="${escapeHtml(meta.title)} — Gabriel Siqueira" />
 		<meta property="og:description" content="${escapeHtml(meta.summary)}" />
 		<meta property="og:image" content="${BASE_URL}/images/og-image.webp" />
 		<meta property="og:url" content="${postUrl}" />
 		<meta property="og:type" content="article" />
 		<meta property="og:locale" content="${ogLocale}" />
+
+		<!-- SEO Meta Description -->
 		<meta name="description" content="${escapeHtml(meta.summary)}" />
+
+		<!-- Favicon -->
 		<link rel="icon" href="${BASE_URL}/images/favicon.ico" type="image/x-icon" />
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+		/>
 		<script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
 		<title>${escapeHtml(meta.title)} — Gabriel Siqueira</title>
+
+		<style>
+			/* Prevent wide URLs, code blocks, or formulas from breaking mobile width */
+			article {
+				overflow-wrap: break-word;
+				word-wrap: break-word;
+			}
+			article pre,
+			article table {
+				display: block;
+				max-width: 100%;
+				overflow-x: auto;
+			}
+			article code {
+				word-break: break-word;
+			}
+		</style>
 	</head>
-	<body class="m-0 p-0 bg-[#f4f5f4] font-sans text-[#2b2a2a]">
-		<header class="px-4 py-4 bg-white flex flex-wrap justify-between items-center border-b border-gray-300 text-sm fixed top-0 w-full z-50">
+	<body class="m-0 p-0 bg-[#f4f5f4] font-sans text-[#2b2a2a] overflow-x-hidden">
+		<!-- Header -->
+		<header
+			class="px-4 py-4 bg-white flex flex-wrap justify-between items-center border-b border-gray-300 text-sm fixed top-0 w-full z-50"
+		>
 			<nav class="w-full flex flex-row justify-between items-center gap-2">
-				<a href="${homeUrl}" class="font-extrabold text-lg">Gabriel Siqueira</a>
-				<ul class="list-none flex flex-row gap-2 sm:gap-4 mt-2 sm:mt-0">
-					<li><a href="${homeUrl}" class="font-medium text-gray-800 hover:text-[#536461] transition-colors">Home</a></li>
-					<li><a href="${otherLangUrl}" class="font-medium text-gray-800 hover:text-[#536461] transition-colors">${otherLangLabel}</a></li>
-					<li><a href="${aboutUrl}" class="font-medium text-gray-800 hover:text-[#536461] transition-colors">${isPt ? 'Sobre' : 'About'}</a></li>
-					<li><a href="${blogUrl}" class="font-medium text-gray-800 hover:text-[#536461] transition-colors">Blog</a></li>
+				<a href="${homeUrl}" class="font-extrabold text-base sm:text-lg whitespace-nowrap">
+					Gabriel Siqueira
+				</a>
+				<ul class="list-none flex flex-row items-center gap-3 sm:gap-4">
+					<li>
+						<a
+							href="${homeUrl}"
+							class="font-medium text-gray-800 hover:text-[#536461] transition-colors"
+							>Home</a
+						>
+					</li>
+					<li>
+						<a
+							href="${otherLangUrl}"
+							class="font-medium text-gray-800 hover:text-[#536461] transition-colors"
+							>${otherLangLabel}</a
+						>
+					</li>
+					<li>
+						<a
+							href="${blogUrl}"
+							class="font-medium text-gray-800 hover:text-[#536461] transition-colors"
+							>Blog</a
+						>
+					</li>
 				</ul>
 			</nav>
 		</header>
 
-		<main class="max-w-[800px] mx-auto px-4 pt-24 pb-16">
-			<div class="mb-6 flex items-center justify-between text-sm">
-				<a href="${blogUrl}" class="text-[#536461] font-medium hover:underline">${backLabel}</a>
-				<time class="text-gray-500">${escapeHtml(date)}</time>
+		<!-- Main -->
+		<main class="w-full max-w-[900px] mx-auto px-4 pt-24 pb-12 text-[#2b2a2a] text-sm sm:text-base">
+			<div class="mb-6 flex flex-wrap items-center justify-between gap-2 text-sm">
+				<a href="${blogUrl}" class="text-[#536461] font-semibold hover:underline">
+					${backLabel}
+				</a>
+				<time class="text-[#6b6b6b]">${escapeHtml(date)}</time>
 			</div>
-			<article class="prose prose-slate max-w-none bg-white p-6 sm:p-10 rounded-2xl border border-gray-200 shadow-sm">
+
+			<article
+				class="prose prose-sm sm:prose-base prose-slate max-w-none w-full min-w-0
+				       prose-headings:text-[#536461] prose-headings:font-semibold
+				       prose-a:text-[#536461] prose-a:break-all sm:prose-a:break-words prose-a:no-underline hover:prose-a:underline
+				       prose-strong:text-[#2b2a2a]
+				       prose-img:rounded-2xl prose-img:shadow-sm prose-img:mx-auto
+				       prose-code:bg-[#f4f5f4] prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-[#2b2a2a] prose-code:before:content-none prose-code:after:content-none
+				       prose-hr:border-gray-200
+				       bg-white p-5 sm:p-10 rounded-2xl border border-gray-200 shadow-sm"
+			>
 				${htmlContent}
 			</article>
 		</main>
 
-		<footer class="text-center opacity-50 py-6 text-sm">
+		<!-- Footer -->
+		<footer class="text-center opacity-50 py-2 text-sm">
 			<p>© Gabriel Siqueira 2026</p>
 		</footer>
 	</body>
