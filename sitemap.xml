@@ -5,15 +5,33 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://gabrielsiqueira.dev/english</loc>
+    <loc>https://gabrielsiqueira.dev/en/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://gabrielsiqueira.dev/about</loc>
+    <loc>https://gabrielsiqueira.dev/about/pt/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://gabrielsiqueira.dev/about-en</loc>
+    <loc>https://gabrielsiqueira.dev/about/en/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gabrielsiqueira.dev/blog/pt/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://gabrielsiqueira.dev/blog/en/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://gabrielsiqueira.dev/blog/en/recommendation-algorithm/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gabrielsiqueira.dev/blog/pt/recommendation-algorithm/</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
