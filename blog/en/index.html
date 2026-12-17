@@ -20,7 +20,7 @@
 		<!-- SEO Meta Description -->
 		<meta
 			name="description"
-			content="Technical blog by Gabriel Siqueira featuring articles on web development, algorithms, and software architecture."
+			content="Technical blog by Gabriel Siqueira with articles on web development, algorithms, and software architecture."
 		/>
 		<link
 			rel="icon"
@@ -35,13 +35,20 @@
 
 		<title>Blog — Gabriel Siqueira</title>
 	</head>
-	<body class="m-0 p-0 bg-[#f4f5f4] font-sans text-[#2b2a2a]">
+	<body
+		class="m-0 p-0 bg-[#f4f5f4] font-sans text-[#2b2a2a] overflow-x-hidden min-h-screen flex flex-col"
+	>
+		<!-- Header -->
 		<header
 			class="px-4 py-4 bg-white flex flex-wrap justify-between items-center border-b border-gray-300 text-sm fixed top-0 w-full z-50"
 		>
 			<nav class="w-full flex flex-row justify-between items-center gap-2">
-				<a href="/english/" class="font-extrabold text-lg">Gabriel Siqueira</a>
-				<ul class="list-none flex flex-row gap-2 sm:gap-4 mt-2 sm:mt-0">
+				<a
+					href="/en/"
+					class="font-extrabold text-base sm:text-lg whitespace-nowrap"
+					>Gabriel Siqueira</a
+				>
+				<ul class="list-none flex flex-row items-center gap-3 sm:gap-4">
 					<li>
 						<a
 							href="/en/"
@@ -58,16 +65,19 @@
 					</li>
 					<li>
 						<a
-							href="/about/en/"
-							class="font-medium text-gray-800 hover:text-[#536461] transition-colors"
-							>About</a
+							href="/blog/en/"
+							class="font-medium text-[#536461] transition-colors"
+							>Blog</a
 						>
 					</li>
 				</ul>
 			</nav>
 		</header>
 
-		<main class="max-w-[800px] mx-auto px-4 pt-24 pb-16">
+		<!-- Main -->
+		<main
+			class="w-full max-w-[900px] mx-auto px-4 pt-24 pb-12 text-[#2b2a2a] text-sm sm:text-base flex-1"
+		>
 			<h1
 				class="text-2xl sm:text-3xl font-bold text-[#536461] mb-8 border-b-2 border-[#536461] w-fit"
 			>
@@ -76,7 +86,8 @@
 			<div id="post-list" class="flex flex-col gap-6">Loading...</div>
 		</main>
 
-		<footer class="text-center opacity-50 py-6 text-sm">
+		<!-- Footer -->
+		<footer class="text-center opacity-50 py-2 text-sm">
 			<p>© Gabriel Siqueira 2026</p>
 		</footer>
 
@@ -91,21 +102,21 @@
 
 					if (!available.length) {
 						container.innerHTML =
-							'<p class="text-gray-500">No posts published yet.</p>';
+							'<p class="text-[#6b6b6b]">No posts published yet.</p>';
 						return;
 					}
 
 					container.innerHTML = available
 						.map(
 							(post) => `
-						<article class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
-							<time class="text-xs text-gray-500">${post.date}</time>
-							<h2 class="text-xl font-bold mt-1 mb-2">
-								<a href="/blog/${LANG}/${post.slug}/" class="hover:text-[#536461] transition-colors">
+						<article class="bg-white p-5 sm:p-6 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+							<time class="text-xs text-[#6b6b6b]">${post.date}</time>
+							<h2 class="text-lg sm:text-xl font-bold text-[#536461] mt-1 mb-2">
+								<a href="/blog/${LANG}/${post.slug}/" class="hover:underline">
 									${post[LANG].title}
 								</a>
 							</h2>
-							<p class="text-sm text-gray-700 leading-relaxed">${post[LANG].summary}</p>
+							<p class="text-sm text-[#2b2a2a] leading-relaxed">${post[LANG].summary}</p>
 						</article>
 					`,
 						)
