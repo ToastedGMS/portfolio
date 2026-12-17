@@ -5,6 +5,7 @@ const { marked } = require('marked');
 const BASE_URL = 'https://gabrielsiqueira.dev';
 const POSTS_JSON = path.join(__dirname, 'blog', 'posts.json');
 const POSTS_DIR = path.join(__dirname, 'blog', 'posts');
+const SITEMAP_PATH = path.join(__dirname, 'sitemap.xml');
 
 const posts = JSON.parse(fs.readFileSync(POSTS_JSON, 'utf8'));
 
@@ -14,6 +15,15 @@ function escapeHtml(str = '') {
 		.replace(/</g, '&lt;')
 		.replace(/>/g, '&gt;')
 		.replace(/"/g, '&quot;');
+}
+
+function escapeXml(str = '') {
+	return str
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;')
+		.replace(/"/g, '&quot;')
+		.replace(/'/g, '&apos;');
 }
 
 marked.use({
@@ -54,6 +64,11 @@ function renderPostPage({ lang, slug, date, meta, htmlContent, hasOtherLang }) {
 	const backLabel = isPt ? '← Voltar para o Blog' : '← Back to Blog';
 	const ogLocale = isPt ? 'pt_BR' : 'en_US';
 
+	const hreflangTags = hasOtherLang
+		? `<link rel="alternate" hreflang="pt" href="${BASE_URL}/blog/pt/${slug}/" />
+		<link rel="alternate" hreflang="en" href="${BASE_URL}/blog/en/${slug}/" />`
+		: '';
+
 	// Define a capa específica do idioma (ou fallback se não houver)
 	const coverPath = meta.cover || '';
 	const ogImageUrl = coverPath
@@ -67,7 +82,7 @@ function renderPostPage({ lang, slug, date, meta, htmlContent, hasOtherLang }) {
 				src="${escapeHtml(coverPath)}"
 				alt="${escapeHtml(meta.title)}"
 				class="w-full aspect-[1200/630] object-cover rounded-2xl border border-gray-200 shadow-sm m-0"
-				priority
+				fetchpriority="high"
 			/>
 		   </figure>`
 		: '';
@@ -84,6 +99,9 @@ function renderPostPage({ lang, slug, date, meta, htmlContent, hasOtherLang }) {
 		<meta property="og:url" content="${postUrl}" />
 		<meta property="og:type" content="article" />
 		<meta property="og:locale" content="${ogLocale}" />
+
+		<!-- Alternate Language Links -->
+		${hreflangTags}
 
 		<!-- SEO Meta Description -->
 		<meta name="description" content="${escapeHtml(meta.summary)}" />
@@ -182,7 +200,39 @@ function renderPostPage({ lang, slug, date, meta, htmlContent, hasOtherLang }) {
 </html>`;
 }
 
+function generateSitemap(postEntries) {
+	const staticUrls = [
+		{ loc: `${BASE_URL}/`, priority: '1.0' },
+		{ loc: `${BASE_URL}/en/`, priority: '0.9' },
+		{ loc: `${BASE_URL}/about/pt/`, priority: '0.8' },
+		{ loc: `${BASE_URL}/about/en/`, priority: '0.8' },
+		{ loc: `${BASE_URL}/blog/pt/`, priority: '0.9' },
+		{ loc: `${BASE_URL}/blog/en/`, priority: '0.9' },
+	];
+
+	const allUrls = [...staticUrls, ...postEntries];
+
+	const urlBlocks = allUrls
+		.map(({ loc, lastmod, priority }) => {
+			const lastmodTag = lastmod
+				? `\n    <lastmod>${escapeXml(lastmod)}</lastmod>`
+				: '';
+			return `  <url>
+    <loc>${escapeXml(loc)}</loc>${lastmodTag}
+    <priority>${priority}</priority>
+  </url>`;
+		})
+		.join('\n');
+
+	return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urlBlocks}
+</urlset>
+`;
+}
+
 let builtCount = 0;
+const sitemapPostEntries = [];
 
 for (const post of posts) {
 	for (const lang of ['en', 'pt']) {
@@ -217,9 +267,17 @@ for (const post of posts) {
 			'utf8',
 		);
 
+		sitemapPostEntries.push({
+			loc: `${BASE_URL}/blog/${lang}/${post.slug}/`,
+			lastmod: post.date,
+			priority: '0.8',
+		});
+
 		builtCount++;
 		console.log(`Built: blog/${lang}/${post.slug}/index.html`);
 	}
 }
 
+fs.writeFileSync(SITEMAP_PATH, generateSitemap(sitemapPostEntries), 'utf8');
+console.log(`Updated: sitemap.xml (${sitemapPostEntries.length} post URL(s))`);
 console.log(`Done. Generated ${builtCount} post page(s).`);
