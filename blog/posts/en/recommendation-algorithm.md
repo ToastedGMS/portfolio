@@ -1,4 +1,4 @@
-# How a Music Recommendation Algorithm Works (From Scratch)
+# Building a Basic Music Recommendation Algorithm (From Scratch)
 
 This is a quick project I put together out of curiosity. During a music listening session I started wondering about how the streaming service I was using decided how to recommend songs to me. How did it know what I wanted to listen to? I ended up deciding to attempt to build a mini version of this system. Of course my code is not gonna rival Amazon or Spotify any time soon, but it serves as a tool to visualize how these bigger algorithms decide what a user might be inclined to consume next, be it a movie, a song, a post or even their next T-shirt.
 
@@ -10,7 +10,7 @@ A recommendation algorithm is basically a decision making scoring system, design
 
 ## Types of Recommendation Algorithms
 
-The first thing I stumbled upon were the two major approaches to solving this problem, which I will shortly talk about below:
+There are basically two major approaches for this:
 
 ### Collaborative Approach
 
@@ -24,19 +24,25 @@ This approach works by giving each title its sub-categories, and then recommendi
 
 ## The Data
 
-To get started, the first thing I did was have an AI create a JSON list of songs, the seeded data we're actually going to be sorting and recommending here. Instead of just slapping simple "yes or no" tags on tracks—which would quickly end up giving a bunch of different songs the exact same score—each song gets a weighted value from 0.0 to 1.0 across seven categories: rock, electronic, acoustic, energy, valence (basically how happy or sad the track sounds), danceability, and whether it's from the 90s. This was highly inspired by the tags Spotify uses on their system.
+![Initial Dataset](/images/recommendation-algorithm/initial_data.webp)
 
-That way, a song isn't forced into a single box. Wonderwall can be mostly rock and mostly acoustic, while Champagne Supernova and Creep can both sit in that 90s rock bucket without tying for first place, since Creep is noticeably darker and lower energy. It gives the algorithm just enough nuance to actually rank things instead of throwing back a wall of identical matches.
+To get started, the first thing I did was have an AI create a JSON list of songs, the seeded data we're actually going to be sorting and recommending here. Instead of just slapping simple "yes or no" tags on tracks — which would quickly end up giving a bunch of different songs the exact same score — each song got a weighted value from 0.0 to 1.0 across seven categories: rock, electronic, acoustic, energy, valence (basically how happy or sad the track sounds), danceability, and whether it was from the 90s. This was highly inspired by the tags Spotify uses on their system.
 
-Of course the more data we have, the better the algorithm works, but I believe that, for the current purpose, this is enough.
+That way, a song isn't forced into a single box. _Wonderwall_ can be mostly rock and mostly acoustic, while _Champagne Supernova_ and _Creep_ can both sit in that 90s rock bucket without tying for first place, since _Creep_ is noticeably darker and lower energy. It gives the algorithm just enough nuance to actually rank things instead of throwing back a wall of identical matches.
+
+Of course the more data we have, the better the algorithm works, but at this point, this current format was enough.
 
 ---
 
 ## Scaling Up: From 50 Tracks to 500 Real Songs
 
-While the initial 7-category prototype proved the concept, real streaming catalogs don't rely on manually assigned genre tags like "rock" or "90s." To test the engine against more realistic data, I expanded the dataset to 500 tracks across multiple genres, scored from `0.0` to `1.0` across 10 normalized Spotify audio features: `danceability`, `energy`, `valence`, `acousticness`, `instrumentalness`, `speechiness`, `liveness`, `tempo`, `loudness`, and `mode`.
+While the initial 7-category prototype proved the concept, real streaming catalogs don't rely on manually assigned genre tags like "rock" or "90s." To test the engine against more realistic data, I expanded the dataset to 500 tracks across multiple genres, scored from `0.0` to `1.0` across 10 normalized Spotify audio features: `danceability`, `energy`, `valence`, `acousticness`, `instrumentalness`, `speechiness`, `liveness`, `tempo`, `loudness`, and `mode`. For this I used the [Kaggle Spotify Tracks Dataset](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset), and filtered it down from over 100 thousand songs to 500, to keep the project lightweight.
 
 Because the 500-song file is grouped alphabetically by genre, simply reading it from top to bottom would bias a new user's initial ratings toward whatever genre sits at index zero. To solve the "cold start" problem before a user has rated anything, the app picks random unrated songs until enough feedback is collected to start ranking.
+
+One thing that's worth mentioning is that many of the genres of songs are bizarre. Like _Johnny B. Goode_ being RnB, or _Here Comes The Sun_ being "british". This is Spotify's fault. They rank not the song's genres, but the artist's, and more often than not you get weird combinations such as these.
+
+![Current Data](/images/recommendation-algorithm/current_data.webp)
 
 ## Modeling the User as a Vector
 
@@ -54,13 +60,21 @@ Once the user has a taste vector, the engine needs a way to score every unrated 
 
 Instead, I used **cosine similarity**:
 
-$$\text{Similarity} = \frac{A \cdot B}{\|A\| \times \|B\|}$$
+<div class="my-6 flex items-center justify-center gap-3 font-mono text-sm sm:text-base bg-slate-50 border border-slate-200 rounded-xl p-4">
+  <span>Similarity =</span>
+  <div class="flex flex-col items-center">
+    <span class="border-b border-slate-800 px-3 pb-1">A · B</span>
+    <span class="px-3 pt-1">‖A‖ × ‖B‖</span>
+  </div>
+</div>
 
 By dividing the dot product by the product of both vectors' magnitudes, every song gets a normalized score between `-1` and `1` based on the **angle** (proportion) of preferences rather than raw volume. I also added a zero-magnitude guard so that when a fresh user starts at `0` across all features, the engine cleanly returns `0.000` instead of crashing on a zero-division `NaN` error.
 
 ## Building a "Glass-Box" Interface
 
 To actually see the math in motion rather than staring at terminal logs, I separated the core TypeScript recommendation engine from a lightweight browser UI. The interface renders live progress bars for both the current random song and the user's shifting taste vector, re-ranking the top 8 matches in real time with every click.
+
+![Comparison of song features to user's taste](/images/recommendation-algorithm/song_features.webp)
 
 ## What Broke in Practice: The "All-Negative" Taste Bug
 
@@ -91,7 +105,7 @@ When you listen to random tracks across an entire music database, you naturally 
 
 Real recommendation systems rarely treat a dislike or a skip as the exact mathematical opposite of a like. Liking a track is an explicit, strong signal of preference, while disliking a random suggestion is usually just casual filtering.
 
-To keep the user's profile balanced, I changed the weighting in `updateTaste` so that:
+To keep the user's profile balanced, I changed the weighting of dislikes so that:
 
 - **Liking (`+`)** applies the full `1.0` weight of the song's centered features.
 - **Disliking (`-`)** applies a much lighter `-0.25` penalty.
@@ -99,6 +113,8 @@ To keep the user's profile balanced, I changed the weighting in `updateTaste` so
 With that `4:1` ratio in place, disliking a few tracks gently nudges the algorithm away from a sound without erasing the songs the user genuinely enjoyed—keeping the taste vector proportional and letting cosine similarity lock onto the right vibe within just a few clicks.
 
 ## What the Live Test Revealed: Audio Numbers vs. Genre Labels
+
+![Top 8 tracks after a quick rating session](/images/recommendation-algorithm/top_8.webp)
 
 With mean-centering and asymmetric weighting in place, I ran a fresh 33-song test session—liking tracks from AC/DC, Foo Fighters, Red Hot Chili Peppers, and blink-182 while disliking acoustic, folk, house, and pop tracks.
 
@@ -108,22 +124,22 @@ What stood out, though, were the other two tracks sitting inside that top 8 at `
 
 At first glance, seeing a `folk` song right between blink-182 and System Of A Down looks like a miss. In reality, it highlights the core trait of a pure audio-feature recommender: **the engine is completely blind to the genre label.**
 
-`compare.ts` never reads the string `"folk"` or `"rock"`—it only measures the angle between 10 numbers. Because Dr. Dog's track is an upbeat, electric, non-acoustic studio recording with almost zero speechiness or instrumentalness, its audio profile mirrors a rock song. And because my taste vector had strong negative values for `instrumentalness` (`-5.16`) and `acousticness` (`-3.88`), any vocal studio track with `0.00` acousticness got a mathematical boost.
+The comparison engine never reads the string `"folk"` or `"rock"` — it only measures the angle between 10 numbers. Because Dr. Dog's track is an upbeat, electric, non-acoustic studio recording with almost zero speechiness or instrumentalness, its audio profile mirrors a rock song. And because my taste vector had strong negative values for `instrumentalness` (`-5.16`) and `acousticness` (`-3.88`), any vocal studio track with `0.00` acousticness got a mathematical boost.
 
 That single quirk shows why real streaming platforms don't rely on content-based audio vectors alone—they combine audio features with genre/artist metadata and collaborative filtering to keep recommendations from drifting across adjacent scenes.
 
 ## What I Actually Learned
 
-Building this from scratch—and watching it break on real data—taught me a few things about recommendation engines that you don't really appreciate until you have to debug them yourself:
+Building this from scratch — and watching it break on real data — taught me a few things about recommendation engines that you don't really appreciate until you have to debug them yourself:
 
 - **Garbage scales make garbage math:** If one feature sits on a `50–200` scale (like raw BPM) while everything else sits between `0.0` and `1.0`, that single metric will completely hijack the dot product. Normalizing and centering every feature onto a shared `[-0.5, +0.5]` scale around a true `0.0` midpoint is what lets all 10 attributes get a fair vote.
 - **Direction matters more than raw volume:** Using cosine similarity instead of a plain dot product measures the _angle_ (proportion) of preferences rather than raw magnitude, keeping loud or high-energy tracks from automatically winning just because their numbers are bigger.
-- **User behavior isn't mathematically symmetrical:** In a random discovery feed, people reject way more songs than they love. Treating a dislike (`-1.0`) as the exact opposite of a like (`+1.0`) quickly drags a taste profile deep into the negatives—softening dislikes to `-0.25` keeps casual browsing from erasing what the user actually enjoyed.
-- **Audio features don't care about genre labels:** A pure content-based audio engine only sees numbers, not strings like `"rock"` or `"folk"`. That's why an upbeat, non-acoustic indie-folk track can rank right alongside Nirvana—and why real streaming services blend audio vectors with metadata and collaborative filtering.
+- **User behavior isn't mathematically symmetrical:** In a random discovery feed, people reject way more songs than they love. Treating a dislike (`-1.0`) as the exact opposite of a like (`+1.0`) quickly drags a taste profile deep into the negatives — softening dislikes to `-0.25` keeps casual browsing from erasing what the user actually enjoyed.
+- **Audio features don't care about genre labels:** A pure content-based audio engine only sees numbers, not strings like `"rock"` or `"folk"`. That's why an upbeat, non-acoustic indie-folk track can rank right alongside Nirvana — and why real streaming services blend audio vectors with metadata and collaborative filtering.
 
 ## Limitations & Mathematical Inaccuracies
 
-Just like a real research paper, it is worth being honest about where this prototype cuts corners and what actually breaks its accuracy:
+Of course, it is worth being honest about where this prototype cuts corners and what actually breaks its accuracy:
 
 - **Feature Variance & Implicit Weighting (`mode` vs. `speechiness`):** Even though every metric is scaled to `[0.0, 1.0]` and centered around `0.0`, they do not share the same spread. `mode` is strictly binary (`0` or `1`), which means it swings a full `±0.5` on every single track. Meanwhile, low-variance features like `speechiness` or `liveness` cluster tightly around `0.02–0.15` (so they sit almost permanently near `-0.4` after centering). As a result, `mode` and low-variance "absence" features quietly carry way more weight in the cosine similarity score than nuanced musical differences. Fixing this properly would require **z-score standardization** (scaling by standard deviation instead of min-max).
 - **Single-Vector Taste Collapse:** Representing a user as a single 10-dimensional vector assumes you only have _one_ mood. If you like both aggressive metal (`high energy, low acousticness`) and quiet acoustic folk (`low energy, high acousticness`), adding them together averages your taste vector right into the middle—recommending bland, mid-tempo pop songs that match neither of your actual interests. Real systems solve this with **clustering** (multiple taste vectors per user) or **graph/collaborative models**.
@@ -131,7 +147,7 @@ Just like a real research paper, it is worth being honest about where this proto
 - **No Evaluation Metrics (Offline Testing):** Because this is an interactive sandbox, accuracy is judged purely by "vibe checking" the top 8 results. In a production pipeline, you would hide 20% of a user's liked songs as a test set and measure formal metrics like **Precision@K** or **NDCG** (Normalized Discounted Cumulative Gain) to prove whether a math tweak actually improved ranking quality.
 - **Static, Curated Catalog Bias:** Filtering the Kaggle dataset down to 500 popular tracks across 20 mainstream genres solved the cold-start frustration for demo visitors, but it introduces **selection bias**—eliminating long-tail discovery, which is one of the hardest problems real recommendation engines have to solve.
 
-## Research Sources
+## Further Reading
 
 - https://www.scientificamerican.com/article/how-recommendation-algorithms-work-and-why-they-may-miss-the-mark/
 - https://www.tigergraph.com/glossary/recommendation-algorithms/
