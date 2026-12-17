@@ -4,11 +4,13 @@
 		"date": "2026-12-16",
 		"en": {
 			"title": "Recommendation Algorithm",
-			"summary": "Building a music recommendation algorithm from scratch."
+			"summary": "Building a music recommendation algorithm from scratch.",
+			"cover": "/images/recommendation-algorithm/cover_en.webp"
 		},
 		"pt": {
 			"title": "Algoritmo de Recomendação",
-			"summary": "Construindo um algoritmo de recomendação musical do zero."
+			"summary": "Construindo um algoritmo de recomendação musical do zero.",
+			"cover": "/images/recommendation-algorithm/cover_pt.webp"
 		}
 	}
 ]

@@ -109,14 +109,23 @@
 					container.innerHTML = available
 						.map(
 							(post) => `
-						<article class="bg-white p-5 sm:p-6 rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
-							<time class="text-xs text-[#6b6b6b]">${post.date}</time>
-							<h2 class="text-lg sm:text-xl font-bold text-[#536461] mt-1 mb-2">
-								<a href="/blog/${LANG}/${post.slug}/" class="hover:underline">
-									${post[LANG].title}
-								</a>
-							</h2>
-							<p class="text-sm text-[#2b2a2a] leading-relaxed">${post[LANG].summary}</p>
+						<article class="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+							${
+								post[LANG].cover
+									? `<a href="/blog/${LANG}/${post.slug}/" class="block">
+										<img src="${post[LANG].cover}" alt="${post[LANG].title}" class="w-full aspect-[1200/630] object-cover border-b border-gray-100" loading="lazy" />
+									</a>`
+									: ''
+							}
+							<div class="p-5 sm:p-6">
+								<time class="text-xs text-[#6b6b6b]">${post.date}</time>
+								<h2 class="text-lg sm:text-xl font-bold text-[#536461] mt-1 mb-2">
+									<a href="/blog/${LANG}/${post.slug}/" class="hover:underline">
+										${post[LANG].title}
+									</a>
+								</h2>
+								<p class="text-sm text-[#2b2a2a] leading-relaxed">${post[LANG].summary}</p>
+							</div>
 						</article>
 					`,
 						)
