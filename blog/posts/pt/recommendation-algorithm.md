@@ -2,6 +2,8 @@
 
 Esse é um projeto rápido que montei por pura curiosidade. Enquanto eu ouvia música, comecei a pensar em como o streaming que eu estava usando decidia o que me recomendar. Como ele sabia o que eu queria ouvir? Acabei resolvendo tentar construir uma versão simplificada desse sistema. Claro que o meu código não vai bater de frente com a Amazon ou o Spotify tão cedo, mas serve como uma forma de visualizar como esses algoritmos gigantes decidem o que a gente pode querer consumir em seguida — seja um filme, uma música, um post ou até a próxima camiseta.
 
+**Veja você mesmo:** [Demo ao Vivo](https://toastedgms.github.io/recommendation_algorithm/) · [Código-Fonte no GitHub](https://github.com/ToastedGMS/recommendation_algorithm)
+
 ---
 
 ## Mas o que é um Algoritmo de Recomendação?

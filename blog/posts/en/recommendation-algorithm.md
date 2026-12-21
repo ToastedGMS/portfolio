@@ -2,7 +2,7 @@
 
 This is a quick project I put together out of curiosity. During a music listening session I started wondering about how the streaming service I was using decided how to recommend songs to me. How did it know what I wanted to listen to? I ended up deciding to attempt to build a mini version of this system. Of course my code is not gonna rival Amazon or Spotify any time soon, but it serves as a tool to visualize how these bigger algorithms decide what a user might be inclined to consume next, be it a movie, a song, a post or even their next T-shirt.
 
-> **Try it yourself:** [Live Demo](https://toastedgms.github.io/recommendation_algorithm/) · [Source Code on GitHub](https://github.com/ToastedGMS/recommendation_algorithm)
+**Try it yourself:** [Live Demo](https://toastedgms.github.io/recommendation_algorithm/) · [Source Code on GitHub](https://github.com/ToastedGMS/recommendation_algorithm)
 
 ---
 
