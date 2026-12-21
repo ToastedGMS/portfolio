@@ -132,6 +132,9 @@
 <p>Pra começar, pedi pra uma IA gerar uma lista em JSON com músicas — os dados iniciais que a gente vai ordenar e recomendar aqui. Em vez de só jogar tags simples de &quot;sim ou não&quot; nas faixas (o que ia fazer um monte de música diferente empatar com a mesma nota), cada faixa ganhou um valor de <code>0.0</code> a <code>1.0</code> em sete categorias: rock, eletrônico, acústico, energia, valência (o quão alegre ou triste a música soa), dançabilidade e se é dos anos 90. Me inspirei bastante nas tags que o Spotify usa.</p>
 <p>Desse jeito, a música não fica presa numa caixinha só. <em>Wonderwall</em> pode ser bem rock e bem acústica, enquanto <em>Champagne Supernova</em> e <em>Creep</em> podem ambas entrar no balaio do rock dos anos 90 sem empatar em primeiro lugar, já que <em>Creep</em> é bem mais sombria e tem menos energia. Isso dá pro algoritmo o mínimo de nuance pra conseguir ranquear de verdade em vez de devolver uma parede de resultados iguais.</p>
 <p>Claro que quanto mais dados, melhor ele funciona, mas pra esse começo, esse formato já dava conta do recado.</p>
+<blockquote>
+<p><strong>Teste você mesmo:</strong> <a href="https://toastedgms.github.io/recommendation_algorithm/">Demo ao vivo</a> · <a href="https://github.com/ToastedGMS/recommendation_algorithm">Código-fonte no GitHub</a></p>
+</blockquote>
 <hr>
 <h2>Escalando: de 50 Faixas para 500 Músicas Reais</h2>
 <p>O protótipo de 7 categorias provou a ideia, mas catálogos de verdade não dependem de tags manuais tipo &quot;rock&quot; ou &quot;anos 90&quot;. Pra testar o motor com dados mais reais, subi o dataset pra 500 faixas de vários gêneros, com notas de <code>0.0</code> a <code>1.0</code> em 10 <em>audio features</em> normalizadas do Spotify: <code>danceability</code>, <code>energy</code>, <code>valence</code>, <code>acousticness</code>, <code>instrumentalness</code>, <code>speechiness</code>, <code>liveness</code>, <code>tempo</code>, <code>loudness</code> e <code>mode</code>. Pra isso usei o <a href="https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset">Kaggle Spotify Tracks Dataset</a> e filtrei de mais de 100 mil músicas pra 500, só pra manter o projeto leve.</p>
@@ -231,10 +234,14 @@
 <li><strong>Sem Métricas de Avaliação (Testes Offline):</strong> Como isso aqui é um sandbox interativo, a precisão é medida só no olho (&quot;testando a vibe&quot;) no top 8. Em produção mesmo, você esconderia 20% das músicas curtidas como conjunto de teste e mediria métricas formais tipo <strong>Precision@K</strong> ou <strong>NDCG</strong> (<em>Normalized Discounted Cumulative Gain</em>) pra provar se uma mudança na conta realmente melhorou o ranking.</li>
 <li><strong>Viés de Catálogo Estático e Curado:</strong> Filtrar o dataset do Kaggle pra 500 faixas populares de 20 gêneros <em>mainstream</em> tirou a frustração do início frio pra quem testa a demo, mas cria um <strong>viés de seleção</strong> — matando a descoberta de coisa menos conhecida (<em>long-tail</em>), que é um dos problemas mais difíceis em sistemas de recomendação reais.</li>
 </ul>
-<h2>Para Saber Mais</h2>
+<h2>Leitura Complementar</h2>
 <ul>
-<li><a href="https://www.scientificamerican.com/article/how-recommendation-algorithms-work-and-why-they-may-miss-the-mark/">https://www.scientificamerican.com/article/how-recommendation-algorithms-work-and-why-they-may-miss-the-mark/</a></li>
-<li><a href="https://www.tigergraph.com/glossary/recommendation-algorithms/">https://www.tigergraph.com/glossary/recommendation-algorithms/</a></li>
+<li><a href="https://www.scientificamerican.com/article/how-recommendation-algorithms-work-and-why-they-may-miss-the-mark/">How Recommendation Algorithms Work—And Why They May Miss the Mark — Scientific American</a> — Visão geral sobre sistemas de recomendação e suas peculiaridades no mundo real.</li>
+<li><a href="https://www.tigergraph.com/glossary/recommendation-algorithms/">Recommendation Algorithms — TigerGraph</a> — Explicação detalhada sobre filtragem colaborativa vs. baseada em conteúdo.</li>
+<li><a href="https://www.geeksforgeeks.org/cosine-similarity/">Cosine Similarity — GeeksforGeeks</a> — Explicação visual e direta da matemática por trás da similaridade baseada em ângulo vs. produto escalar bruto.</li>
+<li><a href="https://scikit-learn.org/stable/modules/preprocessing.html#standardization-or-mean-removal-and-variance-scaling">Feature Scaling: Normalization vs. Standardization (Z-Score) — Documentação do scikit-learn</a> — Por que a centralização e o escalonamento pelo desvio padrão (z-score) importam quando os atributos têm variâncias diferentes.</li>
+<li><a href="https://www.evidentlyai.com/ranking-metrics/evaluating-recommender-systems">Evaluating Recommender Systems: Precision@K, Recall@K, and NDCG — Evidently AI</a> — Como métricas de avaliação offline medem a qualidade do ranqueamento além do &quot;olhômetro&quot;.</li>
+<li><a href="https://en.wikipedia.org/wiki/Cold_start_(recommender_systems)">The Cold Start Problem in Recommender Systems — Wikipedia</a> — Contexto sobre por que novos usuários e catálogos esparsos são difíceis de ranquear.</li>
 </ul>
 
 			</article>

@@ -32,6 +32,8 @@ Desse jeito, a música não fica presa numa caixinha só. _Wonderwall_ pode ser 
 
 Claro que quanto mais dados, melhor ele funciona, mas pra esse começo, esse formato já dava conta do recado.
 
+> **Teste você mesmo:** [Demo ao vivo](https://toastedgms.github.io/recommendation_algorithm/) · [Código-fonte no GitHub](https://github.com/ToastedGMS/recommendation_algorithm)
+
 ---
 
 ## Escalando: de 50 Faixas para 500 Músicas Reais
@@ -147,7 +149,11 @@ Claro que vale ser sincero sobre onde esse protótipo corta caminho e o que derr
 - **Sem Métricas de Avaliação (Testes Offline):** Como isso aqui é um sandbox interativo, a precisão é medida só no olho ("testando a vibe") no top 8. Em produção mesmo, você esconderia 20% das músicas curtidas como conjunto de teste e mediria métricas formais tipo **Precision@K** ou **NDCG** (_Normalized Discounted Cumulative Gain_) pra provar se uma mudança na conta realmente melhorou o ranking.
 - **Viés de Catálogo Estático e Curado:** Filtrar o dataset do Kaggle pra 500 faixas populares de 20 gêneros _mainstream_ tirou a frustração do início frio pra quem testa a demo, mas cria um **viés de seleção** — matando a descoberta de coisa menos conhecida (_long-tail_), que é um dos problemas mais difíceis em sistemas de recomendação reais.
 
-## Para Saber Mais
+## Leitura Complementar
 
-- https://www.scientificamerican.com/article/how-recommendation-algorithms-work-and-why-they-may-miss-the-mark/
-- https://www.tigergraph.com/glossary/recommendation-algorithms/
+- [How Recommendation Algorithms Work—And Why They May Miss the Mark — Scientific American](https://www.scientificamerican.com/article/how-recommendation-algorithms-work-and-why-they-may-miss-the-mark/) — Visão geral sobre sistemas de recomendação e suas peculiaridades no mundo real.
+- [Recommendation Algorithms — TigerGraph](https://www.tigergraph.com/glossary/recommendation-algorithms/) — Explicação detalhada sobre filtragem colaborativa vs. baseada em conteúdo.
+- [Cosine Similarity — GeeksforGeeks](https://www.geeksforgeeks.org/cosine-similarity/) — Explicação visual e direta da matemática por trás da similaridade baseada em ângulo vs. produto escalar bruto.
+- [Feature Scaling: Normalization vs. Standardization (Z-Score) — Documentação do scikit-learn](https://scikit-learn.org/stable/modules/preprocessing.html#standardization-or-mean-removal-and-variance-scaling) — Por que a centralização e o escalonamento pelo desvio padrão (z-score) importam quando os atributos têm variâncias diferentes.
+- [Evaluating Recommender Systems: Precision@K, Recall@K, and NDCG — Evidently AI](https://www.evidentlyai.com/ranking-metrics/evaluating-recommender-systems) — Como métricas de avaliação offline medem a qualidade do ranqueamento além do "olhômetro".
+- [The Cold Start Problem in Recommender Systems — Wikipedia](<https://en.wikipedia.org/wiki/Cold_start_(recommender_systems)>) — Contexto sobre por que novos usuários e catálogos esparsos são difíceis de ranquear.

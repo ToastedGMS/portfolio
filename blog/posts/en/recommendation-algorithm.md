@@ -2,6 +2,8 @@
 
 This is a quick project I put together out of curiosity. During a music listening session I started wondering about how the streaming service I was using decided how to recommend songs to me. How did it know what I wanted to listen to? I ended up deciding to attempt to build a mini version of this system. Of course my code is not gonna rival Amazon or Spotify any time soon, but it serves as a tool to visualize how these bigger algorithms decide what a user might be inclined to consume next, be it a movie, a song, a post or even their next T-shirt.
 
+> **Try it yourself:** [Live Demo](https://toastedgms.github.io/recommendation_algorithm/) · [Source Code on GitHub](https://github.com/ToastedGMS/recommendation_algorithm)
+
 ---
 
 ## But What is a Recommendation Algorithm?
@@ -149,5 +151,9 @@ Of course, it is worth being honest about where this prototype cuts corners and 
 
 ## Further Reading
 
-- https://www.scientificamerican.com/article/how-recommendation-algorithms-work-and-why-they-may-miss-the-mark/
-- https://www.tigergraph.com/glossary/recommendation-algorithms/
+- [How Recommendation Algorithms Work—And Why They May Miss the Mark — Scientific American](https://www.scientificamerican.com/article/how-recommendation-algorithms-work-and-why-they-may-miss-the-mark/) — General overview of recommender systems and their real-world quirks.
+- [Recommendation Algorithms — TigerGraph](https://www.tigergraph.com/glossary/recommendation-algorithms/) — Breakdown of collaborative vs. content-based filtering.
+- [Cosine Similarity — GeeksforGeeks](https://www.geeksforgeeks.org/cosine-similarity/) — A straightforward visual explanation of the math behind angle-based similarity vs. raw dot products.
+- [Feature Scaling: Normalization vs. Standardization (Z-Score) — scikit-learn Documentation](https://scikit-learn.org/stable/modules/preprocessing.html#standardization-or-mean-removal-and-variance-scaling) — Why centering and scaling by standard deviation (z-score) matters when features have different variances.
+- [Evaluating Recommender Systems: Precision@K, Recall@K, and NDCG — Evidently AI](https://www.evidentlyai.com/ranking-metrics/evaluating-recommender-systems) — How offline evaluation metrics measure ranking quality beyond "vibe checking."
+- [The Cold Start Problem in Recommender Systems — Wikipedia](<https://en.wikipedia.org/wiki/Cold_start_(recommender_systems)>) — Context on why new users and sparse catalogs are tricky to rank.
