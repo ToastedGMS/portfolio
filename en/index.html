@@ -213,6 +213,201 @@
 				</h2>
 				<div class="flex justify-center w-full">
 					<article
+						id="pkent"
+						class="flex items-center flex-col gap-6 w-full max-w-[900px] p-4 rounded-2xl bg-[#f0f7f4] border border-[#10b98140]"
+					>
+						<!-- Carousel -->
+						<div
+							class="relative w-full max-w-[900px] overflow-hidden rounded-2xl bg-[#09090B] py-4"
+						>
+							<div
+								class="flex carousel-scroll overflow-x-auto gap-4 scroll-smooth snap-x snap-mandatory scrollbar-hide px-4"
+							>
+								<figure
+									class="flex-[0_0_100%] snap-start flex justify-center items-center"
+								>
+									<div
+										class="overflow-hidden rounded-2xl shadow-lg max-h-[520px] flex items-end bg-[#09090B]"
+									>
+										<img
+											src="/images/pkent/pkent-home.webp"
+											alt="pkent Home Dashboard showing featured match and luckiest jersey"
+											class="max-h-[550px] w-auto object-cover object-bottom -mt-[28px]"
+										/>
+									</div>
+								</figure>
+								<figure
+									class="flex-[0_0_100%] snap-start flex justify-center items-center"
+								>
+									<div
+										class="overflow-hidden rounded-2xl shadow-lg max-h-[520px] flex items-end bg-[#09090B]"
+									>
+										<img
+											src="/images/pkent/pkent-jogos.webp"
+											alt="pkent Matches screen highlighting the user's favorite team"
+											class="max-h-[550px] w-auto object-cover object-bottom -mt-[28px]"
+										/>
+									</div>
+								</figure>
+								<figure
+									class="flex-[0_0_100%] snap-start flex justify-center items-center"
+								>
+									<div
+										class="overflow-hidden rounded-2xl shadow-lg max-h-[520px] flex items-end bg-[#09090B]"
+									>
+										<img
+											src="/images/pkent/pkent-closet.webp"
+											alt="pkent Jersey Closet sorted by luck score"
+											class="max-h-[550px] w-auto object-cover object-bottom -mt-[28px]"
+										/>
+									</div>
+								</figure>
+								<figure
+									class="flex-[0_0_100%] snap-start flex justify-center items-center"
+								>
+									<div
+										class="overflow-hidden rounded-2xl shadow-lg max-h-[520px] flex items-end bg-[#09090B]"
+									>
+										<img
+											src="/images/pkent/pkent-checkin.webp"
+											alt="pkent Matchday Jersey Check-In Modal"
+											class="max-h-[550px] w-auto object-cover object-bottom -mt-[28px]"
+										/>
+									</div>
+								</figure>
+								<figure
+									class="flex-[0_0_100%] snap-start flex justify-center items-center"
+								>
+									<div
+										class="overflow-hidden rounded-2xl shadow-lg max-h-[520px] flex items-end bg-[#09090B]"
+									>
+										<img
+											src="/images/pkent/pkent-share.webp"
+											alt="pkent Shareable Matchday Result Card"
+											class="max-h-[550px] w-auto object-cover object-bottom -mt-[28px]"
+										/>
+									</div>
+								</figure>
+							</div>
+
+							<!-- Navigation Buttons -->
+							<button
+								onclick="scrollCarouselLeft(this)"
+								aria-label="Previous screenshot"
+								class="absolute top-1/2 left-2 sm:left-4 transform -translate-y-1/2 px-2 py-1 sm:px-3 sm:py-2 bg-slate-600/80 text-white rounded-full z-20 hover:bg-slate-800 text-sm sm:text-base"
+							>
+								<i class="fa-solid fa-arrow-left"></i>
+							</button>
+
+							<button
+								onclick="scrollCarouselRight(this)"
+								aria-label="Next screenshot"
+								class="absolute top-1/2 right-2 sm:right-4 transform -translate-y-1/2 px-2 py-1 sm:px-3 sm:py-2 bg-slate-600/80 text-white rounded-full z-20 hover:bg-slate-800 text-sm sm:text-base"
+							>
+								<i class="fa-solid fa-arrow-right"></i>
+							</button>
+						</div>
+
+						<div class="flex flex-col gap-4 text-sm sm:text-base px-2 w-full">
+							<h2 class="text-xl sm:text-2xl font-bold">
+								pkent — Football Jersey Luck Tracker (Mobile App)
+							</h2>
+
+							<div class="flex flex-wrap gap-2">
+								<span
+									class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded w-fit"
+								>
+									Beta • Brasileirão 2027 Launch
+								</span>
+								<span
+									class="bg-slate-200 text-slate-800 text-xs font-semibold px-2.5 py-0.5 rounded w-fit"
+								>
+									React Native &amp; Supabase
+								</span>
+							</div>
+
+							<p>
+								A mobile app built for Brazilian football fans to track which
+								matchday jerseys bring their team the most luck across the
+								<strong>Brasileirão Série A</strong> season. Users register
+								their shirts, pick one before kickoff, and watch their personal
+								luck rankings update automatically once the final whistle blows.
+							</p>
+
+							<ul class="list-disc list-inside space-y-2">
+								<li>
+									<strong>Automated Match Sync:</strong> Server-side integration
+									and <code>Supabase Edge Functions</code> keep fixtures, live
+									statuses, and scores up to date without manual intervention.
+								</li>
+								<li>
+									<strong>Jersey Check-In &amp; Luck Engine:</strong> Time-gated
+									matchday selection locks at kickoff and calculates
+									win/draw/loss records and luck scores per shirt.
+								</li>
+								<li>
+									<strong>Auth &amp; Security:</strong> Email/password and
+									native <strong>Google OAuth</strong> login backed by
+									<code>PostgreSQL</code> with
+									<strong>Row-Level Security</strong> (RLS) and unique
+									<code>@username</code> onboarding.
+								</li>
+								<li>
+									<strong>Offline Resilience &amp; Monitoring:</strong>
+									Graceful offline error handling, retry states, cached UI
+									preservation, and production crash tracking with
+									<code>Sentry</code> (native source maps + replays).
+								</li>
+								<li>
+									<strong>Shareable Match Cards:</strong> One-tap visual cards
+									showing the match result and the jersey worn, ready for social
+									media.
+								</li>
+								<li>
+									<strong>OTA Delivery:</strong> Built and distributed via
+									<code>EAS Build</code> and <code>EAS Update</code> for rapid
+									beta testing on Android.
+								</li>
+							</ul>
+
+							<p class="italic text-slate-500">
+								Tech Stack: React Native, Expo (Router, EAS Build/Update),
+								TypeScript, Supabase (PostgreSQL, Auth, Edge Functions, RLS),
+								Google Sign-In, Sentry.
+							</p>
+						</div>
+
+						<div class="flex flex-wrap gap-4 mt-2">
+							<a
+								href="/pkent/en/"
+								class="border-4 border-emerald-600 px-6 py-2 rounded-3xl font-bold bg-emerald-600 text-white hover:bg-emerald-700 hover:border-emerald-700 hover:shadow-lg transition-all"
+							>
+								Learn more
+							</a>
+							<a
+								href="https://instagram.com/pkent.app"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="border-4 px-6 py-2 rounded-3xl font-bold bg-[#09090B] text-white hover:bg-emerald-700 hover:shadow-lg transition-all"
+							>
+								<i class="fa-brands fa-instagram mr-2"></i>@pkent.app
+							</a>
+							<a
+								href="mailto:contato.pkent@gmail.com"
+								class="border-4 border-slate-800 px-6 py-2 rounded-3xl font-bold hover:bg-slate-100 hover:shadow-lg transition-all"
+							>
+								Request Beta Access
+							</a>
+						</div>
+					</article>
+				</div>
+			</section>
+			<section class="flex flex-col gap-6 px-4 py-6 w-full">
+				<h2 class="text-xl sm:text-2xl text-center font-semibold">
+					Production E-Commerce
+				</h2>
+				<div class="flex justify-center w-full">
+					<article
 						class="flex items-center flex-col gap-6 w-full max-w-[900px] p-4 rounded-2xl bg-[#f2f5f0] border border-[#7a928238] cursor-pointer"
 					>
 						<!-- Carousel -->

@@ -206,7 +206,206 @@
 			<!-- Projects -->
 			<section class="flex flex-col gap-6 px-4 py-6 w-full">
 				<h2 class="text-xl sm:text-2xl text-center font-semibold">
-					Projeto em destaque
+					Projeto em Destaque
+				</h2>
+				<div class="flex justify-center w-full">
+					<article
+						id="pkent"
+						class="flex items-center flex-col gap-6 w-full max-w-[900px] p-4 rounded-2xl bg-[#f0f7f4] border border-[#10b98140]"
+					>
+						<!-- Carrossel -->
+						<div
+							class="relative w-full max-w-[900px] overflow-hidden rounded-2xl bg-[#09090B] py-4"
+						>
+							<div
+								class="flex carousel-scroll overflow-x-auto gap-4 scroll-smooth snap-x snap-mandatory scrollbar-hide px-4"
+							>
+								<figure
+									class="flex-[0_0_100%] snap-start flex justify-center items-center"
+								>
+									<div
+										class="overflow-hidden rounded-2xl shadow-lg max-h-[520px] flex items-end bg-[#09090B]"
+									>
+										<img
+											src="/images/pkent/pkent-home.webp"
+											alt="Tela inicial do pkent mostrando a partida em destaque e o manto mais sortudo"
+											class="max-h-[550px] w-auto object-cover object-bottom -mt-[28px]"
+										/>
+									</div>
+								</figure>
+								<figure
+									class="flex-[0_0_100%] snap-start flex justify-center items-center"
+								>
+									<div
+										class="overflow-hidden rounded-2xl shadow-lg max-h-[520px] flex items-end bg-[#09090B]"
+									>
+										<img
+											src="/images/pkent/pkent-jogos.webp"
+											alt="Tela de jogos do pkent destacando as partidas do time do coração"
+											class="max-h-[550px] w-auto object-cover object-bottom -mt-[28px]"
+										/>
+									</div>
+								</figure>
+								<figure
+									class="flex-[0_0_100%] snap-start flex justify-center items-center"
+								>
+									<div
+										class="overflow-hidden rounded-2xl shadow-lg max-h-[520px] flex items-end bg-[#09090B]"
+									>
+										<img
+											src="/images/pkent/pkent-closet.webp"
+											alt="Armário de camisas do pkent ordenado pelo índice de sorte"
+											class="max-h-[550px] w-auto object-cover object-bottom -mt-[28px]"
+										/>
+									</div>
+								</figure>
+								<figure
+									class="flex-[0_0_100%] snap-start flex justify-center items-center"
+								>
+									<div
+										class="overflow-hidden rounded-2xl shadow-lg max-h-[520px] flex items-end bg-[#09090B]"
+									>
+										<img
+											src="/images/pkent/pkent-checkin.webp"
+											alt="Modal de escolha do manto para o dia de jogo no pkent"
+											class="max-h-[550px] w-auto object-cover object-bottom -mt-[28px]"
+										/>
+									</div>
+								</figure>
+								<figure
+									class="flex-[0_0_100%] snap-start flex justify-center items-center"
+								>
+									<div
+										class="overflow-hidden rounded-2xl shadow-lg max-h-[520px] flex items-end bg-[#09090B]"
+									>
+										<img
+											src="/images/pkent/pkent-share.webp"
+											alt="Cartão compartilhável com o resultado da partida no pkent"
+											class="max-h-[550px] w-auto object-cover object-bottom -mt-[28px]"
+										/>
+									</div>
+								</figure>
+							</div>
+
+							<!-- Botões de Navegação -->
+							<button
+								onclick="scrollCarouselLeft(this)"
+								aria-label="Captura de tela anterior"
+								class="absolute top-1/2 left-2 sm:left-4 transform -translate-y-1/2 px-2 py-1 sm:px-3 sm:py-2 bg-slate-600/80 text-white rounded-full z-20 hover:bg-slate-800 text-sm sm:text-base"
+							>
+								<i class="fa-solid fa-arrow-left"></i>
+							</button>
+
+							<button
+								onclick="scrollCarouselRight(this)"
+								aria-label="Próxima captura de tela"
+								class="absolute top-1/2 right-2 sm:right-4 transform -translate-y-1/2 px-2 py-1 sm:px-3 sm:py-2 bg-slate-600/80 text-white rounded-full z-20 hover:bg-slate-800 text-sm sm:text-base"
+							>
+								<i class="fa-solid fa-arrow-right"></i>
+							</button>
+						</div>
+
+						<div class="flex flex-col gap-4 text-sm sm:text-base px-2 w-full">
+							<h2 class="text-xl sm:text-2xl font-bold">
+								pkent — Rastreador de Sorte de Camisas de Futebol (App Mobile)
+							</h2>
+
+							<div class="flex flex-wrap gap-2">
+								<span
+									class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded w-fit"
+								>
+									Beta • Lançamento Brasileirão 2027
+								</span>
+								<span
+									class="bg-slate-200 text-slate-800 text-xs font-semibold px-2.5 py-0.5 rounded w-fit"
+								>
+									React Native &amp; Supabase
+								</span>
+							</div>
+
+							<p>
+								Um aplicativo mobile criado para torcedores brasileiros
+								acompanharem quais mantos trazem mais sorte para o seu time ao
+								longo do <strong>Brasileirão Série A</strong>. Os usuários
+								cadastram suas camisas, escolhem qual vão usar antes do apito
+								inicial e acompanham o ranking pessoal de sorte atualizado
+								automaticamente após o fim da partida.
+							</p>
+
+							<ul class="list-disc list-inside space-y-2">
+								<li>
+									<strong>Sincronização Automática de Jogos:</strong> Integração
+									no servidor e <code>Supabase Edge Functions</code> mantêm
+									partidas, status ao vivo e placares sempre atualizados sem
+									intervenção manual.
+								</li>
+								<li>
+									<strong>Check-in de Manto &amp; Cálculo de Sorte:</strong> A
+									seleção para o jogo trava no início da partida e calcula o
+									histórico de vitórias, empates e derrotas e a porcentagem de
+									sorte de cada camisa.
+								</li>
+								<li>
+									<strong>Autenticação &amp; Segurança:</strong> Login com
+									e-mail/senha e <strong>Google OAuth</strong> nativo sobre
+									<code>PostgreSQL</code> com
+									<strong>Row-Level Security</strong> (RLS) e cadastro de
+									<code>@usuario</code> único.
+								</li>
+								<li>
+									<strong>Resiliência Offline &amp; Monitoramento:</strong>
+									Tratamento de erros sem conexão, opções de tentar novamente,
+									preservação de dados em cache e monitoramento de falhas em
+									produção com <code>Sentry</code> (source maps nativos +
+									replays).
+								</li>
+								<li>
+									<strong>Cartões Compartilháveis:</strong> Cards visuais com um
+									toque mostrando o resultado da partida e o manto usado,
+									prontos para redes sociais.
+								</li>
+								<li>
+									<strong>Entrega OTA:</strong> Compilado e distribuído via
+									<code>EAS Build</code> e <code>EAS Update</code> para testes
+									rápidos no beta para Android.
+								</li>
+							</ul>
+
+							<p class="italic text-slate-500">
+								Tech Stack: React Native, Expo (Router, EAS Build/Update),
+								TypeScript, Supabase (PostgreSQL, Auth, Edge Functions, RLS),
+								Google Sign-In, Sentry.
+							</p>
+						</div>
+
+						<div class="flex flex-wrap gap-4 mt-2">
+							<a
+								href="/pkent/pt/"
+								class="border-4 border-emerald-600 px-6 py-2 rounded-3xl font-bold bg-emerald-600 text-white hover:bg-emerald-700 hover:border-emerald-700 hover:shadow-lg transition-all"
+							>
+								Saiba mais
+							</a>
+							<a
+								href="https://instagram.com/pkent.app"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="border-4 px-6 py-2 rounded-3xl font-bold bg-[#09090B] text-white hover:bg-emerald-700 hover:shadow-lg transition-all"
+							>
+								<i class="fa-brands fa-instagram mr-2"></i>@pkent.app
+							</a>
+							<a
+								href="mailto:contato.pkent@gmail.com"
+								class="border-4 border-slate-800 px-6 py-2 rounded-3xl font-bold hover:bg-slate-100 hover:shadow-lg transition-all"
+							>
+								Solicitar Acesso ao Beta
+							</a>
+						</div>
+					</article>
+				</div>
+			</section>
+			<section class="flex flex-col gap-6 px-4 py-6 w-full">
+				<h2 class="text-xl sm:text-2xl text-center font-semibold">
+					E-Commerce em Produção
 				</h2>
 				<div class="flex justify-center w-full">
 					<article
