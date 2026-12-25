@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta
+			property="og:title"
+			content="pkent — Qual manto dá mais sorte ao seu time?"
+		/>
+		<meta
+			property="og:description"
+			content="Cadastre suas camisas, escolha qual vai usar antes do apito inicial e acompanhe o ranking de sorte durante o Brasileirão."
+		/>
+		<meta
+			property="og:image"
+			content="https://gabrielsiqueira.dev/images/pkent/pkent-home.webp"
+		/>
+		<meta property="og:url" content="https://gabrielsiqueira.dev/pkent/pt/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="pt_BR" />
+		<meta
+			name="description"
+			content="pkent é o app para torcedores brasileiros medirem a sorte das suas camisas de futebol jogo a jogo."
+		/>
+		<link
+			rel="icon"
+			href="https://gabrielsiqueira.dev/images/favicon.ico"
+			type="image/x-icon"
+		/>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+		/>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<title>pkent — App de Sorte de Camisas de Futebol</title>
+		<style>
+			.bg-grid {
+				background-image:
+					linear-gradient(
+						to right,
+						rgba(255, 255, 255, 0.035) 1px,
+						transparent 1px
+					),
+					linear-gradient(
+						to bottom,
+						rgba(255, 255, 255, 0.035) 1px,
+						transparent 1px
+					);
+				background-size: 36px 36px;
+			}
+			.scrollbar-hide::-webkit-scrollbar {
+				display: none;
+			}
+			.scrollbar-hide {
+				scrollbar-width: none;
+			}
+		</style>
+	</head>
+	<body class="m-0 p-0 bg-[#070709] font-sans text-[#FAFAFA] antialiased">
+		<!-- Header -->
+		<header
+			class="px-4 py-4 bg-[#070709]/85 backdrop-blur-md border-b border-zinc-800/80 text-sm fixed top-0 w-full z-50"
+		>
+			<nav class="max-w-[1040px] mx-auto flex justify-between items-center">
+				<a href="/pkent/pt/" class="font-extrabold text-xl tracking-tight">
+					pkent<span class="text-emerald-400">.</span>
+				</a>
+				<ul class="list-none flex flex-row gap-5 items-center">
+					<li>
+						<a
+							href="#como-funciona"
+							class="hidden sm:inline text-zinc-400 hover:text-white transition-colors"
+							>Como funciona</a
+						>
+					</li>
+					<li>
+						<a
+							href="#telas"
+							class="hidden sm:inline text-zinc-400 hover:text-white transition-colors"
+							>Telas</a
+						>
+					</li>
+					<li>
+						<a
+							href="/pkent/en/"
+							class="text-zinc-300 hover:text-emerald-400 transition-colors font-medium"
+							>English</a
+						>
+					</li>
+					<li>
+						<a href="/" class="text-zinc-400 hover:text-white transition-colors"
+							>Portfólio</a
+						>
+					</li>
+				</ul>
+			</nav>
+		</header>
+
+		<main>
+			<!-- Split Hero -->
+			<section
+				class="relative overflow-hidden bg-grid pt-28 pb-16 sm:pt-36 sm:pb-24 px-4"
+			>
+				<!-- Glow de fundo -->
+				<div
+					class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full bg-emerald-500/10 blur-[120px]"
+				></div>
+
+				<div
+					class="relative max-w-[1040px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center"
+				>
+					<!-- Texto (Esquerda) -->
+					<div class="md:col-span-7 flex flex-col items-start gap-6">
+						<div
+							class="inline-flex items-center gap-2 bg-zinc-900 border border-zinc-800 text-emerald-400 text-xs font-semibold px-3 py-1.5 rounded-full"
+						>
+							<span
+								class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+							></span>
+							Beta • Em breve no Google Play (Brasileirão 2027)
+						</div>
+
+						<h1
+							class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08]"
+						>
+							Todo torcedor tem um manto
+							<span class="text-emerald-400">pé-quente</span>.
+							<br class="hidden sm:block" />
+							Agora dá pra provar.
+						</h1>
+
+						<p
+							class="text-zinc-400 text-base sm:text-lg max-w-lg leading-relaxed"
+						>
+							Cadastre suas camisas, marque qual vai usar antes do apito inicial
+							e deixe o <strong>pkent</strong> calcular automaticamente
+							vitórias, empates, derrotas e o ranking de sorte do seu armário.
+						</p>
+
+						<div class="flex flex-wrap gap-3 pt-2">
+							<a
+								href="mailto:contato.pkent@gmail.com?subject=Acesso%20Beta%20-%20pkent"
+								class="bg-emerald-500 text-[#070709] font-bold px-7 py-3.5 rounded-xl hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/15"
+							>
+								Quero testar o Beta
+							</a>
+							<a
+								href="https://instagram.com/pkent.app"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="border border-zinc-700 bg-zinc-900/60 text-white font-semibold px-6 py-3.5 rounded-xl hover:bg-zinc-800 transition-colors"
+							>
+								<i class="fa-brands fa-instagram mr-2"></i>@pkent.app
+							</a>
+						</div>
+
+						<div
+							class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-zinc-500"
+						>
+							<span
+								><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>100%
+								gratuito</span
+							>
+							<span
+								><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i
+								>Placares automáticos</span
+							>
+							<span
+								><i class="fa-solid fa-check text-emerald-500 mr-1.5"></i>Login
+								com Google</span
+							>
+						</div>
+					</div>
+
+					<!-- Mockup do Celular (Direita) -->
+					<div class="md:col-span-5 flex justify-center md:justify-end">
+						<div
+							class="relative rounded-[2.2rem] p-2.5 bg-zinc-900 border border-zinc-700/80 shadow-2xl shadow-black/80"
+						>
+							<div
+								class="overflow-hidden rounded-[1.7rem] max-h-[500px] flex items-end bg-[#09090B]"
+							>
+								<img
+									src="/images/pkent/pkent-home.webp"
+									alt="Tela inicial do pkent mostrando partida em destaque e manto mais sortudo"
+									class="max-h-[528px] w-auto object-cover object-bottom -mt-[28px]"
+								/>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Como funciona -->
+			<section
+				id="como-funciona"
+				class="max-w-[1040px] mx-auto px-4 py-16 border-t border-zinc-900"
+			>
+				<div class="mb-10">
+					<p
+						class="text-emerald-400 text-xs font-bold uppercase tracking-widest mb-2"
+					>
+						Simples no dia de jogo
+					</p>
+					<h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+						Como o pkent funciona
+					</h2>
+				</div>
+
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+					<div class="border-t-2 border-zinc-800 pt-5">
+						<span class="text-emerald-400 font-mono text-sm font-bold">01</span>
+						<h3 class="text-xl font-bold mt-2 mb-2">Monte seu armário</h3>
+						<p class="text-zinc-400 text-sm leading-relaxed">
+							Cadastre suas camisas titular, reserva e especiais do seu time do
+							coração em poucos segundos.
+						</p>
+					</div>
+
+					<div class="border-t-2 border-emerald-500/70 pt-5">
+						<span class="text-emerald-400 font-mono text-sm font-bold">02</span>
+						<h3 class="text-xl font-bold mt-2 mb-2">Escolha antes do apito</h3>
+						<p class="text-zinc-400 text-sm leading-relaxed">
+							Faça check-in com o manto que vai vestir antes da bola rolar. No
+							início da partida, a escolha trava automaticamente.
+						</p>
+					</div>
+
+					<div class="border-t-2 border-zinc-800 pt-5">
+						<span class="text-emerald-400 font-mono text-sm font-bold">03</span>
+						<h3 class="text-xl font-bold mt-2 mb-2">Acompanhe e compartilhe</h3>
+						<p class="text-zinc-400 text-sm leading-relaxed">
+							Quando o jogo acaba, o placar entra sozinho na conta, atualiza a
+							sorte da camisa e gera um card pronto pros Stories.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- Galeria de Telas -->
+			<section
+				id="telas"
+				class="max-w-[1040px] mx-auto px-4 py-16 border-t border-zinc-900"
+			>
+				<div
+					class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
+				>
+					<div>
+						<p
+							class="text-emerald-400 text-xs font-bold uppercase tracking-widest mb-2"
+						>
+							Por dentro do app
+						</p>
+						<h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+							Feito para abrir rápido e resolver
+						</h2>
+					</div>
+					<p class="text-zinc-500 text-sm max-w-xs">
+						Deslize no celular para ver cada etapa da jornada no dia de jogo.
+					</p>
+				</div>
+
+				<div
+					class="flex md:grid md:grid-cols-4 overflow-x-auto gap-5 snap-x snap-mandatory scrollbar-hide pb-2"
+				>
+					<figure
+						class="flex-none w-[240px] md:w-auto snap-center flex flex-col gap-3"
+					>
+						<div
+							class="overflow-hidden rounded-2xl border border-zinc-800 max-h-[420px] flex items-end bg-zinc-950"
+						>
+							<img
+								src="/images/pkent/pkent-jogos.webp"
+								alt="Tela de jogos do pkent"
+								class="max-h-[445px] w-full object-cover object-bottom -mt-[24px]"
+							/>
+						</div>
+						<figcaption class="text-xs text-zinc-400 text-center">
+							<strong class="text-zinc-200">Jogos</strong> • Destaque automático
+							para o seu time
+						</figcaption>
+					</figure>
+
+					<figure
+						class="flex-none w-[240px] md:w-auto snap-center flex flex-col gap-3"
+					>
+						<div
+							class="overflow-hidden rounded-2xl border border-zinc-800 max-h-[420px] flex items-end bg-zinc-950"
+						>
+							<img
+								src="/images/pkent/pkent-checkin.webp"
+								alt="Modal de check-in de camisa"
+								class="max-h-[445px] w-full object-cover object-bottom -mt-[24px]"
+							/>
+						</div>
+						<figcaption class="text-xs text-zinc-400 text-center">
+							<strong class="text-zinc-200">Check-in</strong> • Trava no apito
+							inicial
+						</figcaption>
+					</figure>
+
+					<figure
+						class="flex-none w-[240px] md:w-auto snap-center flex flex-col gap-3"
+					>
+						<div
+							class="overflow-hidden rounded-2xl border border-zinc-800 max-h-[420px] flex items-end bg-zinc-950"
+						>
+							<img
+								src="/images/pkent/pkent-closet.webp"
+								alt="Armário de camisas no pkent"
+								class="max-h-[445px] w-full object-cover object-bottom -mt-[24px]"
+							/>
+						</div>
+						<figcaption class="text-xs text-zinc-400 text-center">
+							<strong class="text-zinc-200">Armário</strong> • Ranking pelo
+							índice de sorte
+						</figcaption>
+					</figure>
+
+					<figure
+						class="flex-none w-[240px] md:w-auto snap-center flex flex-col gap-3"
+					>
+						<div
+							class="overflow-hidden rounded-2xl border border-zinc-800 max-h-[420px] flex items-end bg-zinc-950"
+						>
+							<img
+								src="/images/pkent/pkent-share.webp"
+								alt="Cartão compartilhável do pkent"
+								class="max-h-[445px] w-full object-cover object-bottom -mt-[24px]"
+							/>
+						</div>
+						<figcaption class="text-xs text-zinc-400 text-center">
+							<strong class="text-zinc-200">Compartilhar</strong> • Card pronto
+							pros Stories
+						</figcaption>
+					</figure>
+				</div>
+			</section>
+
+			<!-- CTA Final -->
+			<section class="max-w-[1040px] mx-auto px-4 pb-20">
+				<div
+					class="bg-gradient-to-br from-emerald-950/60 via-zinc-900 to-zinc-900 border border-emerald-500/25 rounded-3xl p-8 sm:p-12 text-center flex flex-col items-center gap-5"
+				>
+					<h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+						Preparado para o Brasileirão 2027?
+					</h2>
+					<p class="text-zinc-400 text-sm sm:text-base max-w-md">
+						Entre na lista do beta ou siga as redes sociais para acompanhar as
+						novidades até o lançamento oficial na Google Play.
+					</p>
+					<div class="flex flex-wrap justify-center gap-3 mt-1">
+						<a
+							href="mailto:contato.pkent@gmail.com?subject=Acesso%20Beta%20-%20pkent"
+							class="bg-emerald-500 text-[#070709] font-bold px-6 py-3 rounded-xl hover:bg-emerald-400 transition-colors"
+						>
+							Solicitar acesso ao Beta
+						</a>
+					</div>
+					<div class="flex gap-6 text-xl pt-3">
+						<a
+							href="https://instagram.com/pkent.app"
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="Instagram"
+							class="text-zinc-300 hover:text-emerald-400 transition-colors"
+						>
+							<i class="fa-brands fa-instagram"></i>
+						</a>
+						<a
+							href="https://tiktok.com/@pkent.app"
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="TikTok"
+							class="text-zinc-300 hover:text-emerald-400 transition-colors"
+						>
+							<i class="fa-brands fa-tiktok"></i>
+						</a>
+						<a
+							href="https://x.com/pkentapp"
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="X"
+							class="text-zinc-300 hover:text-emerald-400 transition-colors"
+						>
+							<i class="fa-brands fa-x-twitter"></i>
+						</a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<!-- Footer -->
+		<footer
+			class="border-t border-zinc-900 py-8 px-4 text-center text-sm text-zinc-500"
+		>
+			<div class="flex flex-wrap justify-center gap-4 mb-2">
+				<a
+					href="/pkent/privacy/pt/"
+					class="hover:text-emerald-400 underline transition-colors"
+					>Política de Privacidade</a
+				>
+				<span>•</span>
+				<a
+					href="mailto:contato.pkent@gmail.com"
+					class="hover:text-emerald-400 transition-colors"
+					>contato.pkent@gmail.com</a
+				>
+			</div>
+			<p>© pkent • Desenvolvido por Gabriel Siqueira</p>
+		</footer>
+	</body>
+</html>
